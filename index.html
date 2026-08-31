@@ -76,8 +76,8 @@
   .calc-btn{width:100%;background:var(--sage);color:white;border:none;border-radius:2px;padding:1rem;font-family:'DM Mono',monospace;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,transform 0.1s;margin-bottom:2rem;}
   .calc-btn:hover{background:#3d6849;}
   .calc-btn:active{transform:scale(0.99);}
-  .results{opacity:0;transform:translateY(10px);transition:opacity 0.4s,transform 0.4s;}
-  .results.visible{opacity:1;transform:translateY(0);}
+  .results{display:none;opacity:0;transform:translateY(10px);transition:opacity 0.4s,transform 0.4s;}
+  .results.visible{display:block;opacity:1;transform:translateY(0);}
   .summary-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;margin-bottom:2rem;}
   .s-card{background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:1.4rem;animation:fadeUp 0.4s ease both;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
@@ -233,7 +233,7 @@
   footer a:hover{color:var(--gold);}
   @media(max-width:640px){header{padding:1.5rem;flex-direction:column;gap:0.3rem;}.method-selector{grid-template-columns:1fr;}.settings-bar{grid-template-columns:1fr;}.debt-row{grid-template-columns:1fr 1fr;}.summary-cards{grid-template-columns:1fr;}.comparison-grid{grid-template-columns:1fr;}.min-vs-grid{grid-template-columns:1fr;}.method-compare{grid-template-columns:1fr;}.tips-grid{grid-template-columns:1fr;}.gig-grid{grid-template-columns:1fr 1fr;}.counsellor-points{grid-template-columns:1fr;}.guides-grid{grid-template-columns:1fr;}.share-row{grid-template-columns:1fr;}.dti-row{grid-template-columns:1fr;}.lump-row{grid-template-columns:1fr;}.countdown-panel{flex-direction:column;}.steps-grid{grid-template-columns:1fr;}nav{padding:0.8rem 1rem;gap:0.8rem;font-size:0.65rem;}}
   @media(max-width:400px){.gig-grid{grid-template-columns:1fr;}}
-  @media print{body::before,nav,.share-row,.btn-add,.btn-remove,.calc-btn,.guides-panel{display:none !important;}.results{opacity:1 !important;transform:none !important;}}
+  @media print{body::before,nav,.share-row,.btn-add,.btn-remove,.calc-btn,.guides-panel{display:none !important;}.results{display:block !important;opacity:1 !important;transform:none !important;}}
 </style>
 </head>
 <body>
