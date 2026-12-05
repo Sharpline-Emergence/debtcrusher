@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About DebtCrusher — Sharpline Debt Payoff Tools</title>
+<meta name="description" content="DebtCrusher is a free debt payoff calculator built by P. Beal, a financial planning professional with 26 years in banking and financial planning. Use the Snowball or Avalanche method to see your exact debt-free date. No sign-up, no data stored.">
+<meta name="author" content="Sharpline Emergence Ltd.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f1a0f;--paper:#f5f0e8;--sage:#4a7c59;--sage-light:#7aaa8a;--sage-pale:#d4e8da;--gold:#c8922a;--cream:#faf7f0;--muted:#8a8a7a;--border:#d8d0c0;--red:#b84444;--red-pale:#f5dada;--blue:#3a6b8a;--blue-pale:#c8dce8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden;padding-bottom:5rem;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:0.5;}
+  header{padding:2.5rem 3rem 1.5rem;display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid var(--border);}
+  .logo{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--sage);letter-spacing:-0.02em;}
+  .logo span{color:var(--gold);}
+  .tagline{font-size:0.7rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;}
+  nav{position:fixed;bottom:0;left:0;right:0;padding:0.8rem 3rem;border-top:1px solid var(--border);background:var(--cream);display:flex;gap:1.5rem;font-size:0.72rem;z-index:99;justify-content:center;box-shadow:0 -2px 12px rgba(15,26,15,0.06);}
+  nav a{color:var(--sage);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+  nav a:hover{color:var(--gold);}
+  .container{max-width:760px;margin:2.5rem auto;padding:0 2rem;}
+  .page-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+  .page-header h1{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);margin-bottom:0.5rem;}
+  .page-header p{font-size:0.85rem;color:var(--muted);line-height:1.8;}
+  .intro-box{background:var(--sage-pale);border-left:3px solid var(--sage);padding:1rem 1.2rem;border-radius:0 3px 3px 0;font-size:0.82rem;line-height:1.8;color:var(--sage);margin-bottom:2rem;}
+  .intro-box strong{color:var(--ink);}
+  h2{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ink);margin:2rem 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+  p{font-size:0.82rem;line-height:1.9;color:var(--ink);margin-bottom:1rem;}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0 1.5rem;}
+  .feature-card{background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:1.2rem;}
+  .feature-icon{font-size:1.4rem;margin-bottom:0.5rem;}
+  .feature-title{font-size:0.78rem;font-weight:500;color:var(--sage);margin-bottom:0.4rem;}
+  .feature-desc{font-size:0.72rem;color:var(--muted);line-height:1.7;}
+  .disclaimer-box{background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin:2rem 0;}
+  .disclaimer-box h3{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ink);margin-bottom:0.6rem;}
+  .disclaimer-box p{font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:0.6rem;}
+  .disclaimer-box p:last-child{margin-bottom:0;}
+  .org-box{background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin:2rem 0;}
+  .org-box h3{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ink);margin-bottom:0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+  .org-detail{display:flex;gap:0.8rem;font-size:0.78rem;color:var(--ink);margin-bottom:0.5rem;align-items:flex-start;}
+  .org-label{color:var(--muted);min-width:100px;flex-shrink:0;}
+  .cta-btn{display:inline-block;background:var(--sage);color:white;text-decoration:none;padding:0.85rem 2rem;border-radius:2px;font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;margin-top:0.5rem;}
+  .cta-btn:hover{background:#3d6849;}
+  footer{text-align:center;padding:1.5rem 2rem;font-size:0.65rem;color:var(--muted);letter-spacing:0.08em;border-top:1px solid var(--border);margin-top:2rem;line-height:2;}
+  footer a{color:var(--sage);text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+  @media(max-width:640px){header{padding:1.5rem;flex-direction:column;gap:0.3rem;}.features{grid-template-columns:1fr;}nav{padding:0.8rem 1rem;gap:0.8rem;font-size:0.65rem;}}
+</style>
+</head>
+<body>
+<div style="background:#fff3cd;color:#5c4400;text-align:center;padding:.5rem;font:13px sans-serif;position:relative;z-index:1000;">Sandbox archive: the original DebtCrusher.ca calculator site, kept for later use. Not indexed. <a href="index.html" style="color:#5c4400;font-weight:bold;">All archived pages</a></div>
+
+<header>
+  <div class="logo">Sharpline<span>.</span></div>
+  <div class="tagline">Debt Payoff Calculator | debtcrusher.ca</div>
+</header>
+
+<div class="container">
+  <div class="page-header">
+    <h1>About DebtCrusher</h1>
+    <p><strong>DebtCrusher</strong> is a free debt payoff calculator built by P. Beal, a financial planning professional with 26 years in banking and financial planning, plus 19 years of direct small business ownership.</p>
+  </div>
+
+  <div class="intro-box">
+    <strong>DebtCrusher</strong> calculates exactly when you will be debt free using the Snowball or Avalanche method — or both side by side. Enter your debts, see your payoff timeline, and find out how much interest you can save by paying more than the minimum. All calculations run instantly in your browser. Your financial data never leaves your device.
+  </div>
+
+  <h2>What DebtCrusher Does</h2>
+  <p>Most people know they should pay more than the minimum on their debts. Few know exactly how much more to pay, which debt to target first, or when they will actually be free. DebtCrusher answers those questions with concrete numbers — not general advice.</p>
+  <p>Enter as many debts as you have — credit cards, car loans, lines of credit, student loans, personal loans — with their current balance, interest rate and minimum payment. Choose the Snowball method (smallest balance first), the Avalanche method (highest interest rate first), or compare both simultaneously. The calculator shows your exact debt-free date, the payoff timeline for each individual debt, how much total interest you will pay, and how that compares to paying minimums only.</p>
+  <p>Additional tools include a Debt-to-Income ratio calculator, a Lump Sum Impact calculator showing how a one-time extra payment changes your debt-free date, and a minimum-vs-strategy comparison panel showing the true cost of only paying minimums.</p>
+
+  <h2>Calculator Features</h2>
+  <div class="features">
+    <div class="feature-card"><div class="feature-icon">❄️</div><div class="feature-title">Snowball Method</div><div class="feature-desc">Pay smallest balances first. Build momentum through quick early wins that keep motivation high throughout a long payoff journey.</div></div>
+    <div class="feature-card"><div class="feature-icon">🏔️</div><div class="feature-title">Avalanche Method</div><div class="feature-desc">Target the highest interest rate debt first. Mathematically optimal — minimizes total interest paid and often delivers a faster debt-free date.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚖️</div><div class="feature-title">Compare Both Side by Side</div><div class="feature-desc">See Snowball and Avalanche simultaneously with the exact dollar difference in interest and the exact difference in months to debt-free.</div></div>
+    <div class="feature-card"><div class="feature-icon">📅</div><div class="feature-title">Full Payoff Timeline</div><div class="feature-desc">See the exact month each individual debt gets paid off, with a visual progress bar for each debt in priority order.</div></div>
+    <div class="feature-card"><div class="feature-icon">💰</div><div class="feature-title">Lump Sum Impact</div><div class="feature-desc">Enter a one-time extra payment — tax refund, bonus, sold item — and see exactly how it changes your debt-free date and total interest.</div></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Debt-to-Income Ratio</div><div class="feature-desc">Check your DTI ratio and see whether your debt load is excellent, manageable, concerning or critical relative to your income.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚠️</div><div class="feature-title">Minimum-Only Comparison</div><div class="feature-desc">See the true cost of paying only minimums — timeline and total interest — compared directly to your chosen payoff strategy.</div></div>
+    <div class="feature-card"><div class="feature-icon">✉️</div><div class="feature-title">Print &amp; Email Results</div><div class="feature-desc">Save your payoff plan or share it with a partner, family member or financial advisor directly from the calculator.</div></div>
+  </div>
+
+  <h2>About the Author</h2>
+  <p>P. Beal brings 26 years of professional experience in banking and financial planning, combined with 19 years of direct small business ownership. This background informs every calculator and guide on Sharpline Tools—the focus is always on practical, numbers-based decision making rather than generic financial advice.</p>
+
+  <h2>About Sharpline</h2>
+  <p>DebtCrusher is part of the Sharpline Tools network — a suite of free personal finance calculators built to give people fast, accurate, unbiased financial information. All Sharpline tools are free to use, require no account or sign-up, and are supported by advertising.</p>
+  <p>Sharpline also operates a web design and development service — <strong>Sharpline Digital</strong> — building custom websites for small businesses in British Columbia and across Canada.</p>
+
+  <div class="org-box">
+    <h3>Organisation Details</h3>
+    <div class="org-detail"><span class="org-label">Legal name</span><span>Sharpline Emergence Ltd.</span></div>
+    <div class="org-detail"><span class="org-label">Location</span><span>Chilliwack, British Columbia, Canada</span></div>
+    <div class="org-detail"><span class="org-label">Contact</span><span><a href="contact.html" style="color:var(--sage);">contact.html</a></span></div>
+  </div>
+
+  <div class="disclaimer-box">
+    <h3>Important Disclaimer</h3>
+    <p>DebtCrusher is an educational planning tool. All results are estimates based on the information you enter and are provided for informational purposes only. Results assume fixed interest rates, consistent monthly payments, and no new charges added to existing debts.</p>
+    <p>DebtCrusher is not a licensed financial advisor, credit counsellor, or debt management service. Nothing on this website constitutes financial, legal, or credit advice. Results should not be used as the sole basis for any financial decision.</p>
+    <p>For personalised financial guidance, please consult a licensed financial advisor or a registered non-profit credit counselling agency. In Canada: <a href="https://creditcounsellingcanada.ca" target="_blank" rel="noopener" style="color:var(--sage);">creditcounsellingcanada.ca</a>. In the US: <a href="https://nfcc.org" target="_blank" rel="noopener" style="color:var(--sage);">nfcc.org</a>.</p>
+  </div>
+
+  <a href="calculator.html" class="cta-btn">Use the Free Calculator →</a>
+</div>
+
+<footer>
+  Sharpline · debtcrusher.ca © 2026 &nbsp;·&nbsp;
+  <a href="about.html">About</a> &nbsp;·&nbsp;
+  <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="contact.html">Contact</a> &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/toolssharpline/" target="_blank" rel="noopener">📷 Instagram</a> &nbsp;·&nbsp;
+  <a href="https://ca.pinterest.com/09cldr3fi281mrfxxo6ojrxbxrmmk6/" target="_blank" rel="noopener">📌 Pinterest</a> &nbsp;·&nbsp;
+  Not financial advice · Results are estimates
+</footer>
+
+<nav>
+  <a href="calculator.html">🏠 Calculator</a>
+  <a href="guides.html">Guides</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+</body>
+</html>
