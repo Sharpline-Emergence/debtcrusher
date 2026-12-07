@@ -16,12 +16,12 @@
 window.OFFERS = [
   {
     name: "Loan Genie",
-    type: "Personal loan",
+    type: "Loan matching",
     bestFor: ["consolidation"],
     highlights: [
-      "Short online form to request a personal loan",
-      "One way to roll high-interest balances into a single payment",
-      "Compare the APR and total cost with what you pay now before you accept"
+      "Short online form that matches you with a Canadian loan provider",
+      "Loan Genie says applying won't affect your credit score",
+      "One way to roll high-interest balances into a single payment"
     ],
     note: "Only worth it if the APR is clearly lower than your cards, and the term isn't much longer.",
     url: "https://cmi.rocks/go/6b16f0edc9c4b?affiliate_sub1=debtcrusher&affiliate_sub2=options-consolidation&lang=en",
