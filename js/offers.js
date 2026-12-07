@@ -15,19 +15,18 @@
 */
 window.OFFERS = [
   {
-    name: "Loans Canada",
-    type: "Loan comparison",
-    bestFor: ["consolidation", "fair-credit", "car-loan"],
+    name: "Loan Genie",
+    type: "Personal loan",
+    bestFor: ["consolidation"],
     highlights: [
-      "One application, offers from several Canadian lenders",
-      "Options for good and less-than-perfect credit",
-      "Personal, consolidation and car loans"
+      "Short online form to request a personal loan",
+      "One way to roll high-interest balances into a single payment",
+      "Compare the APR and total cost with what you pay now before you accept"
     ],
-    note: "Useful for seeing what you qualify for. Compare the APR and fees, not just the payment.",
-    url: "",
-    cta: "See my loan options",
-    affiliate: true,
-    placeholder: true
+    note: "Only worth it if the APR is clearly lower than your cards, and the term isn't much longer.",
+    url: "https://cmi.rocks/go/6b16f0edc9c4b?affiliate_sub1=debtcrusher&affiliate_sub2=options-consolidation&lang=en",
+    cta: "Check my loan options",
+    affiliate: true
   },
   {
     name: "Fairstone",
@@ -58,3 +57,18 @@ window.OFFERS = [
     affiliate: false
   }
 ];
+
+/*
+  CALCULATOR "NEXT STEP" BOX — appears under the payoff results.
+  If any debt's interest rate is at or above minApr, it suggests a consolidation loan
+  (loanUrl) with the free non-profit option beside it. If payments don't cover the
+  interest, it shows only the non-profit option.
+  When Debt Rehab Canada is approved, swap loanUrl, loanName and loanCta here.
+*/
+window.NEXT_STEP = {
+  minApr: 15,
+  loanName: "Loan Genie",
+  loanCta: "Check personal loan options",
+  loanUrl: "https://cmi.rocks/go/6b16f0edc9c4b?affiliate_sub1=debtcrusher&affiliate_sub2=calc-results&lang=en",
+  counsellingUrl: "https://creditcounsellingcanada.ca/find-a-credit-counsellor"
+};

@@ -212,3 +212,12 @@ section{padding:4rem 0}
   .debt-table td:first-child{grid-column:1/-1}
   .debt-table td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;color:var(--muted);margin-bottom:.15rem}
 }
+
+/* Calculator next-step box */
+.next-step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.3rem 1.4rem;box-shadow:var(--shadow);margin-bottom:1.2rem}
+.next-step .ns-title{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.next-step p{font-size:.95rem;color:var(--ink-soft)}
+.next-step .ns-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .6rem}
+.next-step .fine{font-size:.78rem;color:var(--muted)}
+.next-step .fine a{color:var(--muted)}
+@media (max-width:600px){.next-step .ns-actions .btn{width:100%}}

@@ -24,7 +24,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
       (o.note?'<p class="note">“'+esc(o.note)+'”</p>':'')+btn+'</article>';
   }
   function render(f){
-    var list=window.OFFERS.filter(function(o){return f==='all'||(o.bestFor||[]).indexOf(f)>-1;});
+    // Placeholder cards with no link yet stay in offers.js but aren't shown on the live page
+    var list=window.OFFERS.filter(function(o){return !(o.placeholder&&!(o.url&&o.url.trim()));}).filter(function(o){return f==='all'||(o.bestFor||[]).indexOf(f)>-1;});
     grid.innerHTML=list.length?list.map(card).join(''):'<p>Nothing listed for this yet.</p>';
   }
   document.querySelectorAll('.chip').forEach(function(c){
@@ -98,16 +99,38 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
     el.querySelector('.rsub').textContent='Debt-free by '+date(r.months)+' · '+money(r.interest)+' interest';
     el.querySelector('.order').textContent=r.order.length>1?'Order paid off: '+r.order.join(' → '):'';
   }
+  // Next-step box under the results (settings live in js/offers.js → window.NEXT_STEP)
+  function nextStep(debts,mode){
+    var box=document.getElementById('nextStep'),cfg=window.NEXT_STEP;
+    if(!box)return;
+    if(!cfg||mode==='none'){box.hidden=true;box.innerHTML='';return;}
+    var counsel='<a class="btn'+(mode==='loan'?' btn-ghost':'')+'" href="'+esc(cfg.counsellingUrl)+'" target="_blank" rel="noopener">Talk to a non-profit counsellor</a>';
+    if(mode==='counsel'){
+      box.innerHTML='<p class="ns-title">Start with a free non-profit counsellor</p>'+
+        '<p>When payments don\'t keep up with the interest, a new loan usually just moves the problem. An accredited non-profit credit counsellor can review your budget for free and may set up a debt management plan with your creditors.</p>'+
+        '<div class="ns-actions">'+counsel+'</div><p class="fine">Not an affiliate link. We don\'t earn anything from it.</p>';
+      box.hidden=false;return;
+    }
+    if(!cfg.loanUrl){box.hidden=true;box.innerHTML='';return;}
+    var top=debts.slice().sort(function(x,y){return y.apr-x.apr;})[0];
+    box.innerHTML='<p class="ns-title">Paying '+esc(top.apr)+'% on your '+esc(top.name.toLowerCase())+'?</p>'+
+      '<p>A consolidation loan can cut your interest, but only if its APR is clearly lower than that, and you keep the paid-off cards at zero. Compare the total cost, not just the monthly payment.</p>'+
+      '<div class="ns-actions"><a class="btn" href="'+esc(cfg.loanUrl)+'" target="_blank" rel="sponsored noopener">'+esc(cfg.loanCta||'Check loan options')+' →</a>'+counsel+'</div>'+
+      '<p class="fine">"'+esc(cfg.loanCta||'Check loan options')+'" opens '+esc(cfg.loanName)+'\'s site · affiliate link, <a href="disclosure.html">how we earn money</a>. The counsellor link isn\'t an affiliate link.</p>';
+    box.hidden=false;
+  }
   function calc(){
     var debts=read(),extra=parseFloat(document.getElementById('extra').value)||0,note=document.getElementById('debtNote');
     note.className='calc-note';
-    if(!debts.length){note.textContent='Add at least one debt with a balance.';return;}
+    if(!debts.length){note.textContent='Add at least one debt with a balance.';nextStep(debts,'none');return;}
     var low=debts.filter(function(d){return d.min<=d.bal*d.apr/100/12;});
     var s=simulate(debts,extra,'snowball'),a=simulate(debts,extra,'avalanche'),mi=simulate(debts,0,'minimum');
     var aBest=!a.stuck&&a.interest<=s.interest+0.5;
     fill('rSnow',s,!aBest&&!s.stuck);fill('rAval',a,aBest);fill('rMin',mi,false);
-    if(low.length){note.className='calc-note warn';note.textContent='The minimum on '+low.map(function(d){return d.name;}).join(', ')+' doesn\'t cover its monthly interest. That balance will only grow until you pay more. Check the minimums against your statements.';return;}
-    if(s.stuck||a.stuck){note.className='calc-note warn';note.textContent='At these payments, the debt isn\'t paid off within 50 years. Talking to a non-profit credit counsellor is a good next step.';return;}
+    if(low.length){note.className='calc-note warn';note.textContent='The minimum on '+low.map(function(d){return d.name;}).join(', ')+' doesn\'t cover its monthly interest. That balance will only grow until you pay more. Check the minimums against your statements.';nextStep(debts,'counsel');return;}
+    if(s.stuck||a.stuck){note.className='calc-note warn';note.textContent='At these payments, the debt isn\'t paid off within 50 years. Talking to a non-profit credit counsellor is a good next step.';nextStep(debts,'counsel');return;}
+    var minApr=(window.NEXT_STEP&&window.NEXT_STEP.minApr)||15;
+    nextStep(debts,debts.some(function(d){return d.apr>=minApr;})?'loan':'none');
     var saved=mi.stuck?null:mi.interest-Math.min(s.interest,a.interest);
     var diff=Math.abs(s.interest-a.interest);
     note.textContent=(diff<1?'Snowball and avalanche cost about the same here. Pick the one you\'ll stick with.':'Avalanche saves '+money(diff)+' in interest over snowball. Snowball targets your smallest balances first for quicker wins, which keeps some people motivated.')+(saved&&saved>0&&extra>0?' Paying '+money(extra)+' extra a month and rolling each freed-up payment onto the next debt saves about '+money(saved)+' compared with minimums only.':'');
